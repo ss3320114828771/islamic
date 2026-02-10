@@ -1,65 +1,57 @@
-import Image from "next/image";
-
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen pt-24 px-4">
+      {/* Hero Section */}
+      <section className="max-w-6xl mx-auto text-center py-20">
+        <h2 className="text-5xl md:text-8xl font-extrabold perspective-text mb-6">
+          Religion of <span className="text-emerald-400">Harmony</span>
+        </h2>
+        
+        {/* Advanced 3D Image Gallery */}
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-4 my-12">
+          {['n1', 'n2', 'n3', 'n4', 'n5'].map((img) => (
+            <div key={img} className="group relative h-64 rounded-2xl overflow-hidden shadow-2xl hover:rotate-3 transition-all">
+              <img src={`/${img}.jpeg`} alt="Islamic Art" className="w-full h-full object-cover group-hover:scale-110 transition-duration-500" />
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <p className="font-bold">Spirituality</p>
+              </div>
+            </div>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Love & Harmony Explanatory Note */}
+      <section className="max-w-4xl mx-auto glass-morphism p-8 rounded-3xl mb-12 shadow-[0_0_50px_rgba(0,0,0,0.3)]">
+        <h3 className="text-3xl font-bold mb-4 text-emerald-300">The Concept of Love & Harmony</h3>
+        <p className="text-lg leading-relaxed text-gray-200">
+          In Islam, love is the bridge between the Creator and the creation. The Prophet Muhammad (PBUH) 
+          emphasized that "None of you truly believes until he loves for his brother what he loves for himself." 
+          Harmony is achieved through the balance (*Mizan*) of justice, mercy, and the recognition that all 
+          humanity originates from a single soul.
+        </p>
+      </section>
+
+      {/* Patriotism Section */}
+      <section className="max-w-4xl mx-auto glass-morphism p-8 rounded-3xl mb-12 border-l-4 border-yellow-500">
+        <h3 className="text-3xl font-bold mb-4 text-yellow-500">Patriotism in Faith</h3>
+        <p className="text-lg leading-relaxed">
+          Loving one's homeland is a natural human instinct. In Islamic tradition, being a productive, 
+          honest, and law-abiding citizen is a form of worship. Patriotism is not about superiority, 
+          but about serving the community and preserving the peace of the land that shelters you.
+        </p>
+      </section>
+
+      {/* Video Section */}
+      <section className="max-w-4xl mx-auto mb-20">
+        <div className="aspect-video rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10">
+          <iframe 
+            className="w-full h-full"
+            src="https://www.youtube.com/embed/P_P_zC38LIs" 
+            title="Mufti Menk Islam"
+            allowFullScreen
+          ></iframe>
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
